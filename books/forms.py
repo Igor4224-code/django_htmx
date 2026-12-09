@@ -12,3 +12,19 @@ class BookCreateForm(forms.ModelForm):
     class Meta:
         model = Book
         fields = ('title', 'author', 'price')
+
+
+class BookEditForm(BookCreateForm):
+    title = forms.CharField(
+        required=False,
+        widget=forms.TextInput(),
+    )
+    author = forms.CharField(
+        required=False,
+        widget=forms.TextInput(),
+    )
+    price = forms.IntegerField(
+        required=False,
+        min_value=0,
+        widget=forms.NumberInput(),
+    )
